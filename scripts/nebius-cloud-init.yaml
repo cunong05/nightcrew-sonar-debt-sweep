@@ -1,0 +1,19 @@
+#cloud-config
+# NightCrew on Nebius AI Cloud: paste this as custom cloud-init user data
+# when creating the VM. Replace GANTI_DENGAN_API_KEY_BARU with a NEW
+# Token Factory API key (created by the account owner, deleted after the
+# run). Never paste an existing key that is used elsewhere.
+users:
+  - name: nightcrew
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPYC8QjPfORU3kXpFCKxvFCkIzs6OSf3cH91+mE8s8l8 hatch
+write_files:
+  - path: /etc/nightcrew.env
+    permissions: '0600'
+    owner: nightcrew:nightcrew
+    content: |
+      NEBIUS_API_KEY=GANTI_DENGAN_API_KEY_BARU
+runcmd:
+  - [ bash, -lc, "curl -fsSL https://raw.githubusercontent.com/cunong05/nightcrew-sonar-debt-sweep/main/scripts/nebius-setup.sh -o /tmp/nebius-setup.sh && sudo -u nightcrew bash /tmp/nebius-setup.sh" ]
