@@ -42,21 +42,38 @@ async function cycle(issue) {
     log(`SCOUT result code=${scout.code} ${scout.out.trim().split("\n").pop() || ""}`);
   }
   log(`FIXER tirion headless for ${issue.id}`);
+  const before = readFileSync(join(root, issue.file), "utf8");
+  let fixCode = 0;
   if (!dryRun) {
-    const fix = sh("tirion", ["--prompt",
-      `Fix exactly this issue in ${issue.file}: ${issue.issue}. Edit only that file. Keep behavior and tests passing. Do not commit.`]);
+    // Include current content: Tirion's read_slice tool call kept failing
+    // with invalid arguments, burning a cycle with no edit (NC-03, NC-05).
+    const prompt = `Fix exactly this issue in ${issue.file}: ${issue.issue}. Edit only that file. Keep behavior and tests passing. Do not commit. Do not use read_slice; the current file content is:\n\n${before}`;
+    let fix = sh("tirion", ["--prompt", prompt]);
     log(`FIXER result code=${fix.code}`);
-    if (fix.code !== 0) log(fix.out.slice(-2000));
+    if (fix.code !== 0) {
+      log(fix.out.slice(-2000));
+      log(`FIXER retry once for ${issue.id}`);
+      fix = sh("tirion", ["--prompt", prompt]);
+      log(`FIXER retry result code=${fix.code}`);
+      if (fix.code !== 0) log(fix.out.slice(-2000));
+    }
+    fixCode = fix.code;
   }
+  const changed = readFileSync(join(root, issue.file), "utf8") !== before;
   const test = sh("npm", ["test", "--silent"]);
-  log(`VERIFIER npm test code=${test.code}`);
-  if (test.code === 0) {
+  log(`VERIFIER npm test code=${test.code} fixerCode=${fixCode} fileChanged=${changed}`);
+  if (test.code === 0 && fixCode === 0 && (changed || dryRun)) {
     state.done.push({ id: issue.id, at: new Date().toISOString() });
     log(`ACCEPTED ${issue.id}`);
   } else {
-    sh("git", ["checkout", "--", issue.file]);
-    state.rejected.push({ id: issue.id, at: new Date().toISOString(), reason: "tests failed, rolled back" });
-    log(`REJECTED ${issue.id} rolled back`);
+    // Restore the pre-cycle snapshot, not git checkout: earlier accepted
+    // fixes in the same file must survive a later rejection.
+    writeFileSync(join(root, issue.file), before);
+    const reason = fixCode !== 0 ? "fixer failed, rolled back"
+      : !changed ? "fixer made no change, rolled back"
+      : "tests failed, rolled back";
+    state.rejected.push({ id: issue.id, at: new Date().toISOString(), reason });
+    log(`REJECTED ${issue.id} ${reason}`);
   }
   state.current = null; checkpoint();
 }
