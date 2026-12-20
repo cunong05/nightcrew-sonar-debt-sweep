@@ -10,7 +10,7 @@ An autonomous overnight tech-debt crew built for the WeMakeDevs Night Shift Hack
 
 ## Run
 
-Requirements: Node.js >= 22.18, Tirion CLI, Omega CLI, a Fireworks AI API key.
+Requirements: Node.js >= 22.18, Tirion CLI, Omega CLI, a Nebius Token Factory API key.
 
 ```bash
 export FIREWORKS_API_KEY=...   # never commit this
@@ -23,7 +23,7 @@ One issue per cycle (default 20 minutes, `NIGHTCREW_CYCLE_MINUTES`), 18 issues q
 
 ## Tools used
 
-Tirion (primary builder/fixer), Omega by Future AGI (agent runtime), SonarQube Cloud (quality gate on `main`), Fireworks AI (model provider).
+Tirion (primary builder/fixer), Omega by Future AGI (agent runtime), SonarQube Cloud (quality gate on `main`), Nebius Token Factory (model provider, moonshotai/Kimi-K3).
 
 ## License
 

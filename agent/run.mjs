@@ -14,7 +14,7 @@ const statePath = join(runsDir, "state.json");
 const logPath = join(runsDir, `run-${new Date().toISOString().slice(0, 10)}.log`);
 const issues = JSON.parse(readFileSync(join(root, "agent/issues.json"), "utf8"));
 const cycleMinutes = Number(process.env.NIGHTCREW_CYCLE_MINUTES || 20);
-const model = process.env.NIGHTCREW_MODEL || "accounts/fireworks/models/kimi-k2-instruct";
+const model = process.env.NIGHTCREW_MODEL || "moonshotai/Kimi-K3";
 const dryRun = process.env.NIGHTCREW_DRY_RUN === "1";
 
 let state = existsSync(statePath)
@@ -38,7 +38,7 @@ async function cycle(issue) {
   if (!dryRun) {
     const scout = sh("omega", ["agents", "run",
       `You are Scout. Confirm this is the next safe tech-debt issue and reply one line: ${issue.id} ${issue.issue} in ${issue.file}. Do not edit files.`,
-      "--model", `fireworks:${model}`, "--workspace", root, "--approval", "deny", "--no-browser"]);
+      "--model", `nebius:${model}`, "--workspace", root, "--approval", "deny", "--no-browser"]);
     log(`SCOUT result code=${scout.code} ${scout.out.trim().split("\n").pop() || ""}`);
   }
   log(`FIXER tirion headless for ${issue.id}`);
@@ -61,7 +61,7 @@ async function cycle(issue) {
   state.current = null; checkpoint();
 }
 
-log(`NightCrew start model=fireworks:${model} cycle=${cycleMinutes}m dryRun=${dryRun} resume done=${state.done.length}`);
+log(`NightCrew start model=nebius:${model} cycle=${cycleMinutes}m dryRun=${dryRun} resume done=${state.done.length}`);
 for (const issue of issues) {
   if (state.done.some((d) => d.id === issue.id) || state.rejected.some((d) => d.id === issue.id)) {
     log(`SKIP ${issue.id} already checkpointed`); continue;
