@@ -1,0 +1,1 @@
+{"license":"MIT","name":"nightcrew-sonar-debt-sweep","private":true,"scripts":{"nightcrew":"node agent/run.mjs","test":"node --test sample-app/test/app.test.js"},"version":"0.1.0"}
