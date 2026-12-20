@@ -1,0 +1,1 @@
+{"hostRequirements":{"cpus":2,"memory":"8gb","storage":"32gb"},"image":"mcr.microsoft.com/devcontainers/javascript-node:24","name":"nightcrew","postCreateCommand":"bash scripts/codespaces-setup.sh","secrets":{"NEBIUS_API_KEY":{"description":"Nebius Token Factory API key for Omega and Tirion"}}}
