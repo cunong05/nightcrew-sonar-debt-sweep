@@ -1,0 +1,9 @@
+[2026-12-21T03:12:05.834Z] NightCrew start model=nebius:moonshotai/Kimi-K3 cycle=0m dryRun=false resume done=0
+[2026-12-21T03:12:05.837Z] SCOUT omega picks NC-01: Remove unused variable in addItem (sample-app/src/cart.js)
+[2026-12-21T03:12:13.464Z] SCOUT result code=0 omega-agents: session f937a0b7-bf0f-4b88-8df9-29a9632d0590 persisted (revision 5, 9 messages, 0 restored, idle)
+[2026-12-21T03:12:13.464Z] FIXER tirion headless for NC-01
+[2026-12-21T03:12:23.906Z] FIXER result code=0
+[2026-12-21T03:12:24.166Z] VERIFIER npm test code=0 fixerCode=0 fileChanged=true
+[2026-12-21T03:12:24.166Z] ACCEPTED NC-01
+[2026-12-21T03:12:24.168Z] sleep 0m until next cycle
+[2026-12-21T03:12:24.170Z] NightCrew single-issue test NC-01 done, no Morning Report

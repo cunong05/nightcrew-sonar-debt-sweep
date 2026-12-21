@@ -1,0 +1,87 @@
+[2026-12-21T02:41:52.535Z] NightCrew start model=nebius:moonshotai/Kimi-K3 cycle=21m dryRun=false resume done=0
+[2026-12-21T02:41:52.537Z] SCOUT omega picks NC-01: Remove unused variable in addItem (sample-app/src/cart.js)
+[2026-12-21T02:41:57.759Z] SCOUT result code=0 omega-agents: session 38351890-4054-4bec-ad50-8f1b80bc5983 persisted (revision 4, 5 messages, 0 restored, idle)
+[2026-12-21T02:41:57.760Z] FIXER tirion headless for NC-01
+[2026-12-21T02:42:13.877Z] FIXER result code=1
+[2026-12-21T02:42:13.878Z] s workers; an Always choice is saved in your User settings. — Credential variables are withheld because this sandbox cannot block network access. Hiding variables does not isolate files: credential files may still be accessible without a working read sandbox. Explicitly allowlisted variables still pass through.; Cause (linux-direct-syscalls): linux unshare(CLONE_NEWUSER|CLONE_NEWNS|CLONE_NEWNET) not permitted on this host; running without OS sandbox because mode is best_effort); a headless run has nobody to answer it
+warning: No one could answer the credential question. Automatically inherited credential variables stay hidden; this is not a missing sign-in. Explicitly allowlisted variables and credential files remain accessible where no read sandbox blocks them. An explicit credential-sharing setting in User or Local settings, or Full Access, can authorize sharing before an unattended run.; Cause (linux-direct-syscalls): linux unshare(CLONE_NEWUSER|CLONE_NEWNS|CLONE_NEWNET) not permitted on this host; running without OS sandbox because mode is best_effort
+warning: The Linux sandbox isn't available here, so shell commands run without it · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: linux unshare(CLONE_NEWUSER|CLONE_NEWNS|CLONE_NEWNET) not permitted on this host; running without OS sandbox because mode is best_effort
+tirion: failed after 12s · 4 tool calls · 1 file · moonshotai/Kimi-K3 · 24,433 input and 676 output tokens · $0.08 · session sess_b7e108ffae532a0f
+error: provider request failed: OpenAI-compatible (custom) rejected request (invalid_request_error): body.input.7.id: Field required; body.input.7.content.0.ResponseOutputText.annotations: Field required; body.input.7.content.0.ResponseOutputRefusal.refusal: Field required; body.input.7.content.0.ResponseOutputRefusal.type: Input should be 'refusal'; body.input.7.status: Field required
+  next: retry it in the session with `tirion --resume sess_b7e108ffae532a0f`
+
+[2026-12-21T02:42:13.878Z] FIXER retry once for NC-01
+[2026-12-21T02:42:29.239Z] FIXER retry result code=1
+[2026-12-21T02:42:29.239Z] warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.tokenfactory.nebius.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_15aab385f20e5895
+tool: apply_patch · sample-app/src/cart.js
+tool: shell · npm test
+tool: shell · npm test · failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch · sample-app/src/cart.js · failed: expected_sha256 not provided and no read_slice snapshot found; call read_slice first for search-replace patches
+tool: load_tool_schema · apply_patch
+tirion: failed after 13s · 3 tool calls · 1 failed · moonshotai/Kimi-K3 · 24,340 input and 1,099 output tokens · $0.09 · session sess_15aab385f20e5895
+error: provider request failed: OpenAI-compatible (custom) rejected request (invalid_request_error): body.input.7.id: Field required; body.input.7.content.0.ResponseOutputText.annotations: Field required; body.input.7.content.0.ResponseOutputRefusal.refusal: Field required; body.input.7.content.0.ResponseOutputRefusal.type: Input should be 'refusal'; body.input.7.status: Field required
+  next: retry it in the session with `tirion --resume sess_15aab385f20e5895`
+
+[2026-12-21T02:42:29.578Z] VERIFIER npm test code=0 fixerCode=1 fileChanged=true
+[2026-12-21T02:42:29.579Z] REJECTED NC-01 fixer failed, rolled back
+[2026-12-21T02:42:29.579Z] sleep 21m until next cycle
+[2026-12-21T03:03:29.680Z] SCOUT omega picks NC-02: Replace var with const/let (sample-app/src/cart.js)
+[2026-12-21T03:03:34.918Z] SCOUT result code=0 omega-agents: session 25950b5c-fddd-45bf-9c01-0cc3382d8cc9 persisted (revision 4, 6 messages, 0 restored, idle)
+[2026-12-21T03:03:34.919Z] FIXER tirion headless for NC-02
+[2026-12-21T03:03:50.936Z] FIXER result code=1
+[2026-12-21T03:03:50.937Z] warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.tokenfactory.nebius.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_d7f576a8450b3001
+tool: apply_patch · sample-app/src/cart.js
+tool: shell · npm test
+tool: shell · npm test · failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch · sample-app/src/cart.js · failed: expected_sha256 not provided and no read_slice snapshot found; the lines around the match are under current_text, and an edit within them needs no read
+tirion: failed after 14s · 2 tool calls · 1 failed · moonshotai/Kimi-K3 · 13,100 input and 1,812 output tokens · $0.07 · session sess_d7f576a8450b3001
+error: provider request failed: OpenAI-compatible (custom) rejected request (invalid_request_error): body.input.5.id: Field required; body.input.5.content.0.ResponseOutputText.annotations: Field required; body.input.5.content.0.ResponseOutputRefusal.refusal: Field required; body.input.5.content.0.ResponseOutputRefusal.type: Input should be 'refusal'; body.input.5.status: Field required
+  next: retry it in the session with `tirion --resume sess_d7f576a8450b3001`
+
+[2026-12-21T03:03:50.937Z] FIXER retry once for NC-02
+[2026-12-21T03:04:03.999Z] FIXER retry result code=1
+[2026-12-21T03:04:03.999Z] warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.tokenfactory.nebius.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_3572768c8442afef
+tool: apply_patch · sample-app/src/cart.js
+tool: shell · npm test
+tool: shell · npm test · failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch · sample-app/src/cart.js · failed: expected_sha256 not provided and no read_slice snapshot found; the lines around the match are under current_text, and an edit within them needs no read
+tirion: failed after 10s · 2 tool calls · 1 failed · moonshotai/Kimi-K3 · 13,100 input and 1,323 output tokens · $0.06 · session sess_3572768c8442afef
+error: provider request failed: OpenAI-compatible (custom) rejected request (invalid_request_error): body.input.5.id: Field required; body.input.5.content.0.ResponseOutputText.annotations: Field required; body.input.5.content.0.ResponseOutputRefusal.refusal: Field required; body.input.5.content.0.ResponseOutputRefusal.type: Input should be 'refusal'; body.input.5.status: Field required
+  next: retry it in the session with `tirion --resume sess_3572768c8442afef`
+
+[2026-12-21T03:04:04.299Z] VERIFIER npm test code=0 fixerCode=1 fileChanged=false
+[2026-12-21T03:04:04.300Z] REJECTED NC-02 fixer failed, rolled back
+[2026-12-21T03:04:04.302Z] sleep 21m until next cycle
+[2026-12-21T03:07:50.210Z] NightCrew start model=nebius:moonshotai/Kimi-K3 cycle=21m dryRun=false resume done=0
+[2026-12-21T03:07:50.220Z] SKIP NC-01 already checkpointed
+[2026-12-21T03:07:50.220Z] SKIP NC-02 already checkpointed
+[2026-12-21T03:07:50.222Z] SCOUT omega picks NC-03: Use strict equality for qty null check (sample-app/src/cart.js)
+[2026-12-21T03:07:59.097Z] SCOUT result code=0 omega-agents: session ddc08a69-d2f2-45b6-9277-8e23a8e3439f persisted (revision 6, 11 messages, 0 restored, idle)
+[2026-12-21T03:07:59.098Z] FIXER tirion headless for NC-03
+[2026-12-21T03:08:11.715Z] FIXER result code=1
+[2026-12-21T03:08:11.715Z] warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.tokenfactory.nebius.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_d251403c716a5235
+tool: apply_patch · sample-app/src/cart.js
+tool: shell · npm test
+tool: shell · npm test · failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch · sample-app/src/cart.js · failed: expected_sha256 not provided and no read_slice snapshot found; the lines around the match are under current_text, and an edit within them needs no read
+tirion: failed after 11s · 2 tool calls · 1 failed · moonshotai/Kimi-K3 · 13,102 input and 1,065 output tokens · $0.06 · session sess_d251403c716a5235
+error: provider request failed: OpenAI-compatible (custom) rejected request (invalid_request_error): body.input.5.id: Field required; body.input.5.content.0.ResponseOutputText.annotations: Field required; body.input.5.content.0.ResponseOutputRefusal.refusal: Field required; body.input.5.content.0.ResponseOutputRefusal.type: Input should be 'refusal'; body.input.5.status: Field required
+  next: retry it in the session with `tirion --resume sess_d251403c716a5235`
+
+[2026-12-21T03:08:11.716Z] FIXER retry once for NC-03
+[2026-12-21T03:08:22.412Z] FIXER retry result code=1
+[2026-12-21T03:08:22.413Z]  cannot block network access. Hiding variables does not isolate files: credential files may still be accessible without a working read sandbox. Explicitly allowlisted variables still pass through.; Cause (linux-direct-syscalls): linux unshare(CLONE_NEWUSER|CLONE_NEWNS|CLONE_NEWNET) not permitted on this host; running without OS sandbox because mode is best_effort); a headless run has nobody to answer it
+warning: No one could answer the credential question. Automatically inherited credential variables stay hidden; this is not a missing sign-in. Explicitly allowlisted variables and credential files remain accessible where no read sandbox blocks them. An explicit credential-sharing setting in User or Local settings, or Full Access, can authorize sharing before an unattended run.; Cause (linux-direct-syscalls): linux unshare(CLONE_NEWUSER|CLONE_NEWNS|CLONE_NEWNET) not permitted on this host; running without OS sandbox because mode is best_effort
+warning: The Linux sandbox isn't available here, so shell commands run without it · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: linux unshare(CLONE_NEWUSER|CLONE_NEWNS|CLONE_NEWNET) not permitted on this host; running without OS sandbox because mode is best_effort
+tool: shell · ls sample-app sample-app/src 2>/dev/null; cat sample-app/package.json 2>/dev/null · failed: exit 1
+tirion: failed after 9s · 2 tool calls · 1 failed · moonshotai/Kimi-K3 · 13,102 input and 1,045 output tokens · $0.05 · session sess_020eb512386c6362
+error: provider request failed: OpenAI-compatible (custom) rejected request (invalid_request_error): body.input.5.id: Field required; body.input.5.content.0.ResponseOutputText.annotations: Field required; body.input.5.content.0.ResponseOutputRefusal.refusal: Field required; body.input.5.content.0.ResponseOutputRefusal.type: Input should be 'refusal'; body.input.5.status: Field required
+  next: retry it in the session with `tirion --resume sess_020eb512386c6362`
+
+[2026-12-21T03:08:22.690Z] VERIFIER npm test code=0 fixerCode=1 fileChanged=false
+[2026-12-21T03:08:22.691Z] REJECTED NC-03 fixer failed, rolled back
+[2026-12-21T03:08:22.691Z] sleep 21m until next cycle

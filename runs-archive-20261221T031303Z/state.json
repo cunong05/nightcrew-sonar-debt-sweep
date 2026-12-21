@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-21T03:12:05.834Z",
+  "done": [
+    {
+      "id": "NC-01",
+      "at": "2026-12-21T03:12:24.166Z",
+      "fixerCode": 0
+    }
+  ],
+  "rejected": [],
+  "current": null
+}
