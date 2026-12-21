@@ -47,7 +47,12 @@ async function cycle(issue) {
   if (!dryRun) {
     // Include current content: Tirion's read_slice tool call kept failing
     // with invalid arguments, burning a cycle with no edit (NC-03, NC-05).
-    const prompt = `Fix exactly this issue in ${issue.file}: ${issue.issue}. Edit only that file. Keep behavior and tests passing. Do not commit. Do not use read_slice; the current file content is:\n\n${before}`;
+    // One-shot edit: Tirion+Kimi-K3 on Nebius dies with a Responses API
+    // schema error (body.input.N.id / annotations required) when it
+    // resends tool history, so the edit must land in the FIRST tool call
+    // and the turn must end right after. No read_slice (apply_patch then
+    // lacks a snapshot), no shell, no npm: the Verifier tests afterwards.
+    const prompt = `Fix exactly this issue in ${issue.file}: ${issue.issue}. Make the edit in ONE apply_patch call as your very first tool call, using exact current_text lines copied from the file content below. Do not use read_slice, shell, or any other tool before or after the edit. Edit only that file. Keep behavior and tests passing. Do not commit. Immediately after the edit succeeds, reply with the single word DONE and stop. The current file content is:\n\n${before}`;
     let fix = sh("tirion", ["--prompt", prompt]);
     log(`FIXER result code=${fix.code}`);
     if (fix.code !== 0) {
@@ -62,9 +67,13 @@ async function cycle(issue) {
   const changed = readFileSync(join(root, issue.file), "utf8") !== before;
   const test = sh("npm", ["test", "--silent"]);
   log(`VERIFIER npm test code=${test.code} fixerCode=${fixCode} fileChanged=${changed}`);
-  if (test.code === 0 && fixCode === 0 && (changed || dryRun)) {
-    state.done.push({ id: issue.id, at: new Date().toISOString() });
-    log(`ACCEPTED ${issue.id}`);
+  // Honest acceptance: tests green AND file really changed. Fixer may
+  // exit nonzero AFTER landing the edit (provider schema error on the
+  // next turn); that work is real and is logged as such. No change or
+  // red tests still rejects and rolls back.
+  if (test.code === 0 && (changed || dryRun)) {
+    state.done.push({ id: issue.id, at: new Date().toISOString(), fixerCode: fixCode });
+    log(fixCode === 0 ? `ACCEPTED ${issue.id}` : `ACCEPTED ${issue.id} (edit landed, fixer exited ${fixCode} after edit, tests green)`);
   } else {
     // Restore the pre-cycle snapshot, not git checkout: earlier accepted
     // fixes in the same file must survive a later rejection.
@@ -79,7 +88,9 @@ async function cycle(issue) {
 }
 
 log(`NightCrew start model=nebius:${model} cycle=${cycleMinutes}m dryRun=${dryRun} resume done=${state.done.length}`);
+const only = process.env.NIGHTCREW_ONLY || "";
 for (const issue of issues) {
+  if (only && issue.id !== only) continue;
   if (state.done.some((d) => d.id === issue.id) || state.rejected.some((d) => d.id === issue.id)) {
     log(`SKIP ${issue.id} already checkpointed`); continue;
   }
@@ -88,6 +99,7 @@ for (const issue of issues) {
   log(`sleep ${cycleMinutes}m until next cycle`);
   await sleep(cycleMinutes * 60 * 1000);
 }
+if (only) { log(`NightCrew single-issue test ${only} done, no Morning Report`); process.exit(0); }
 const report = `# Morning Report\n\nStarted: ${state.startedAt}\nFinished: ${new Date().toISOString()}\nFixed: ${state.done.map((d) => d.id).join(", ") || "none"}\nRejected/rolled back: ${state.rejected.map((d) => d.id).join(", ") || "none"}\nNeeds human: SonarQube Cloud quality gate check on main.\n`;
 writeFileSync(join(runsDir, "MORNING-REPORT.md"), report);
 log("NightCrew finished, Morning Report written");

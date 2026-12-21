@@ -6,6 +6,13 @@
 # NEBIUS_API_KEY and is never printed or committed.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# Anti-double-run lock: a second start in another terminal exits here.
+mkdir -p runs
+exec 9>"runs/.codespaces-start.lock"
+if ! flock -n 9; then
+  echo "ERROR: NightCrew already running in another terminal. Not starting a second run." >&2
+  exit 1
+fi
 export PATH="$HOME/.local/bin:$HOME/.tirion/bin:$PATH"
 export NIGHTCREW_MODEL="${NIGHTCREW_MODEL:-moonshotai/Kimi-K3}"
 # 18 issues x 21m sleep = 378m of sleep alone, plus per-cycle work,
