@@ -28,3 +28,7 @@ Tirion (primary builder/fixer), Omega by Future AGI (agent runtime), SonarQube C
 ## License
 
 MIT
+
+## Quality gate
+
+SonarQube Cloud project (main branch): https://sonarcloud.io/summary/overall?id=cunong05_nightcrew-sonar-debt-sweep&branch=main
